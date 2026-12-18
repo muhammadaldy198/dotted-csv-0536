@@ -20,8 +20,8 @@ function flatten(obj, prefix, out, cols) {
     if (v !== null && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length) {
       flatten(v, key, out, cols);
     } else if (v !== null && typeof v === 'object' && !Array.isArray(v)) {
-      out[key] = null;
-      cols.add(key);
+      // Empty nested object registers no column (ex4 reference).
+      continue;
     } else {
       out[key] = v;
       cols.add(key);
