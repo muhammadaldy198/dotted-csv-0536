@@ -46,9 +46,11 @@ function solve(raw) {
   }
   return lines.join('\n') + '\n';
 }
-mkdirSync('/output', { recursive: true });
-for (const f of readdirSync('/input')) {
+const indir = process.env.MAKEFUN_INPUT_DIR || '/input';
+const outdir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+mkdirSync(outdir, { recursive: true });
+for (const f of readdirSync(indir)) {
   if (!f.endsWith('.in')) continue;
-  const raw = readFileSync('/input/' + f, 'utf8');
-  writeFileSync('/output/' + f.slice(0, -3) + '.out', solve(raw));
+  const raw = readFileSync(indir + '/' + f, 'utf8');
+  writeFileSync(outdir + '/' + f.slice(0, -3) + '.out', solve(raw));
 }
