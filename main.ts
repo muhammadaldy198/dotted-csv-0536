@@ -3,6 +3,7 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 // Flatten nested plain objects to dotted keys, arrays as compact
 // JSON, null/missing empty, columns sorted lexicographically,
 // RFC4180 quoting. Single pass collect, then emit rows in order.
+// Empty nested objects still register their column.
 function esc(s) {
   return /[",\n\r]/.test(s) ? '"' + s.replaceAll('"', '""') + '"' : s;
 }
@@ -16,8 +17,11 @@ function flatten(obj, prefix, out, cols) {
   for (const k in obj) {
     const key = prefix ? prefix + '.' + k : k;
     const v = obj[k];
-    if (v !== null && typeof v === 'object' && !Array.isArray(v)) {
+    if (v !== null && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length) {
       flatten(v, key, out, cols);
+    } else if (v !== null && typeof v === 'object' && !Array.isArray(v)) {
+      out[key] = null;
+      cols.add(key);
     } else {
       out[key] = v;
       cols.add(key);
