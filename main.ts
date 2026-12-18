@@ -33,7 +33,7 @@ function solve(raw) {
   const cols = new Set();
   const flat = new Array(rows.length);
   for (let i = 0; i < rows.length; i++) {
-    const o = {};
+    const o = Object.create(null);
     flatten(rows[i], '', o, cols);
     flat[i] = o;
   }
